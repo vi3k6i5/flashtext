@@ -539,11 +539,12 @@ class KeywordProcessor(object):
                     current_dict = self.keyword_trie_dict
                     if longest_sequence_found:
                         keywords_extracted.append((longest_sequence_found, sequence_start_pos, idx))
-                        curr_cost = max_cost
+                    curr_cost = max_cost
                     reset_current_dict = True
                 else:
                     # we reset current_dict
                     current_dict = self.keyword_trie_dict
+                    curr_cost = max_cost
                     reset_current_dict = True
             elif char in current_dict:
                 # we can continue from this char
@@ -559,6 +560,7 @@ class KeywordProcessor(object):
             else:
                 # we reset current_dict
                 current_dict = self.keyword_trie_dict
+                curr_cost = max_cost
                 reset_current_dict = True
                 # skip to end of word
                 idy = idx + 1
@@ -675,8 +677,8 @@ class KeywordProcessor(object):
                             idx = sequence_end_pos
                             current_word = current_word_continued
                     current_dict = self.keyword_trie_dict
+                    curr_cost = max_cost
                     if longest_sequence_found:
-                        curr_cost = max_cost
                         new_sentence.append(longest_sequence_found + current_white_space)
                         current_word = ''
                         current_white_space = ''
@@ -687,6 +689,7 @@ class KeywordProcessor(object):
                 else:
                     # we reset current_dict
                     current_dict = self.keyword_trie_dict
+                    curr_cost = max_cost
                     new_sentence.append(current_word)
                     current_word = ''
                     current_white_space = ''
@@ -708,6 +711,7 @@ class KeywordProcessor(object):
                 current_word += orig_sentence[idx]
                 # we reset current_dict
                 current_dict = self.keyword_trie_dict
+                curr_cost = max_cost
                 # skip to end of word
                 idy = idx + 1
                 while idy < sentence_len:
